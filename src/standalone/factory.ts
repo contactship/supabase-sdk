@@ -1,6 +1,6 @@
-import { createClient } from '@supabase/supabase-js';
 import { SupabaseOptionsCore } from '../core/criteria/domain/interfaces/supabase-options-core.interface';
 import { SupabaseBaseClientCore } from '../core/client/supabase-base.client';
+import { createSupabaseClient } from '../core/client/create-supabase-client';
 import { SupabaseSDK } from './interfaces/supabase-sdk.interface';
 import {
   AddNewFilterActionCore,
@@ -10,7 +10,7 @@ import {
 } from '../core';
 
 export function createSupabaseSDK(options: SupabaseOptionsCore): SupabaseSDK {
-  const client = createClient(options.databaseUrl, options.databaseKey);
+  const client = createSupabaseClient(options);
 
   const baseClient = new SupabaseBaseClientCore(client, options);
   const converter = new ConvertToSupabaseQueryCore(client, options);

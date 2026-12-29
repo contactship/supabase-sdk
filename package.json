@@ -1,6 +1,6 @@
 {
   "name": "@serranomatias/supabase-sdk",
-  "version": "1.0.12",
+  "version": "1.1.0",
   "description": "NestJS module for Supabase with advanced querying and pagination",
   "author": "ContactShip (https://contactship.ai)",
   "private": false,
