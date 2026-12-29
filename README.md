@@ -598,6 +598,35 @@ const users = await supabase.baseClient.getByQuery('users', { role: 'admin' });
 // SQL generado: SELECT * FROM users WHERE role = 'admin' AND deleted_at IS NULL
 ```
 
+## 🌐 `fetch` propio del cliente
+
+Desde la 1.1.0, la opción `fetch` cambia el `fetch` con el que el cliente de Supabase manda cada pedido (es el `global.fetch` de `createClient`). Sirve para envolverlo: reintentar, registrar o sumar headers. supabase-js sigue agregando la key a cada pedido. Sin la opción, el cliente se crea igual que en la 1.0.12, con el `fetch` global.
+
+```typescript
+const fetchConRegistro: typeof fetch = async (input, init) => {
+  const response = await fetch(input, init);
+  if (response.status >= 500) console.warn(`Supabase respondió ${response.status}`);
+  return response;
+};
+
+// NestJS (también en forRoot)
+SupabaseModule.forRootAsync({
+  useFactory: (configService: ConfigService) => ({
+    databaseUrl: configService.get<string>('SUPABASE_URL'),
+    databaseKey: configService.get<string>('SUPABASE_KEY'),
+    fetch: fetchConRegistro,
+  }),
+  inject: [ConfigService],
+})
+
+// Standalone
+const supabase = createSupabaseSDK({
+  databaseUrl: process.env.SUPABASE_URL!,
+  databaseKey: process.env.SUPABASE_KEY!,
+  fetch: fetchConRegistro,
+});
+```
+
 ## 🔐 Autenticación
 
 ### En NestJS

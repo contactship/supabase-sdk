@@ -1,7 +1,8 @@
 import { DynamicModule, Module } from '@nestjs/common';
 import { SupabaseOptionsCore } from '../core/criteria/domain/interfaces/supabase-options-core.interface';
 import { SUPABASE_CLIENT, SUPABASE_OPTIONS } from './symbols';
-import { createClient, SupabaseClient } from '@supabase/supabase-js';
+import { SupabaseClient } from '@supabase/supabase-js';
+import { createSupabaseClient } from '../core/client/create-supabase-client';
 import { SupabaseBaseClient } from './clients/supabase-base-client';
 import { SupabaseModuleAsyncOptions } from './criteria/domain/interfaces/db-module-async-options.interface';
 
@@ -15,7 +16,7 @@ export class SupabaseModule {
         {
           provide: SUPABASE_CLIENT,
           useFactory: (): SupabaseClient => {
-            return createClient(options.databaseUrl, options.databaseKey);
+            return createSupabaseClient(options);
           },
         },
         {
@@ -41,10 +42,7 @@ export class SupabaseModule {
         {
           provide: SUPABASE_CLIENT,
           useFactory: (supabaseOptions: SupabaseOptionsCore): SupabaseClient => {
-            return createClient(
-              supabaseOptions.databaseUrl,
-              supabaseOptions.databaseKey,
-            );
+            return createSupabaseClient(supabaseOptions);
           },
           inject: [SUPABASE_OPTIONS],
         },
